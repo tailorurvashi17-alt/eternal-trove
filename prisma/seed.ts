@@ -11,8 +11,19 @@ async function main() {
     ["Orbit Chain","orbit-chain","A refined chain that layers beautifully or stands alone.","Necklaces",4599,null,"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900",20,false]
   ];
   for (const p of products) await db.product.upsert({where:{slug:p[1] as string},update:{},create:{name:p[0] as string,slug:p[1] as string,description:p[2] as string,category:p[3] as string,price:p[4] as number,compareAt:p[5] as number|null,image:p[6] as string,stock:p[7] as number,featured:p[8] as boolean}});
-  const email=process.env.ADMIN_EMAIL || "admin@eternaltrove.in";
-  const password=process.env.ADMIN_PASSWORD || "ChangeThisStrongPassword!";
-  await db.admin.upsert({where:{email},update:{},create:{email,passwordHash:await bcrypt.hash(password,12)}});
+const email = process.env.ADMIN_EMAIL;
+const password = process.env.ADMIN_PASSWORD;
+
+if (!email || !password) {
+  throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be configured");
+}
+
+const passwordHash = await bcrypt.hash(password, 12);
+
+await db.admin.upsert({
+  where: { email },
+  update: { passwordHash },
+  create: { email, passwordHash },
+});
 }
 main().finally(()=>db.$disconnect());
