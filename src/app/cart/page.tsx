@@ -1,0 +1,2 @@
+import StoreHeader from "@/components/StoreHeader";import CartClient from "./CartClient";import Footer from "@/components/Footer";
+export default function Cart(){return <><StoreHeader/><main className="wrap section"><div className="eyebrow">YOUR SELECTION</div><h1 className="serif" style={{fontSize:46}}>Shopping bag</h1><CartClient/></main><Footer/></>}

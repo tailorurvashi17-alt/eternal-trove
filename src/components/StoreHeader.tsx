@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function StoreHeader(){return <><div className="topbar">COMPLIMENTARY SHIPPING ON ORDERS OVER ₹5,000</div><header className="header wrap"><Link href="/" className="logo">eternal trove.</Link><nav className="nav"><Link href="/shop">Shop</Link><Link href="/shop?category=Rings">Rings</Link><Link href="/shop?category=Necklaces">Necklaces</Link><Link href="/#story">Our story</Link></nav><Link href="/cart" aria-label="Shopping bag">Bag <span>↗</span></Link></header></>}

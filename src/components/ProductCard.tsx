@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function ProductCard({p}:{p:{id:string;name:string;slug:string;price:number;image:string;category:string}}){return <Link href={`/product/${p.slug}`}><img className="product-img" src={p.image} alt={p.name}/><div className="tag" style={{marginTop:14}}>{p.category}</div><div className="product-name">{p.name}</div><div className="price">₹{p.price.toLocaleString("en-IN")}</div></Link>}

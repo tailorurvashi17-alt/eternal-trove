@@ -1,0 +1,2 @@
+import StoreHeader from "@/components/StoreHeader";import CheckoutClient from "./CheckoutClient";import Footer from "@/components/Footer";
+export default function Checkout(){return <><StoreHeader/><main className="wrap section"><div className="eyebrow">SECURE CHECKOUT</div><h1 className="serif" style={{fontSize:46}}>Almost yours.</h1><CheckoutClient/></main><Footer/></>}

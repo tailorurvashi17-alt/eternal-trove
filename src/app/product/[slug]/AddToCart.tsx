@@ -1,0 +1,2 @@
+ "use client";import {useState} from "react";
+export default function AddToCart({product}:{product:{id:string;name:string;price:number;image:string}}){const [added,setAdded]=useState(false);return <button className="btn" onClick={()=>{const cart=JSON.parse(localStorage.getItem("et_cart")||"[]");const old=cart.find((x:any)=>x.id===product.id);if(old)old.quantity++;else cart.push({...product,quantity:1});localStorage.setItem("et_cart",JSON.stringify(cart));setAdded(true)}}>{added?"Added to bag ✓":"Add to bag"}</button>}

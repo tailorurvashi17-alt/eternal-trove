@@ -1,0 +1,1 @@
+import LoginForm from "./LoginForm";export default function Login(){return <main className="wrap section" style={{maxWidth:520}}><a className="logo" href="/">eternal trove.</a><h1 className="serif" style={{fontSize:42,marginTop:45}}>Admin sign in</h1><p className="muted">Store management · Private access</p><LoginForm/></main>}

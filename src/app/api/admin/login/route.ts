@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import bcrypt from "bcryptjs";import {db} from "@/lib/db";import {createSession} from "@/lib/auth";
+export async function POST(req:Request){try{const {email,password}=await req.json();const admin=await db.admin.findUnique({where:{email:String(email)}});if(!admin||!(await bcrypt.compare(String(password),admin.passwordHash)))return NextResponse.json({error:"Invalid credentials"},{status:401});await createSession(admin.id);return NextResponse.json({ok:true});}catch{return NextResponse.json({error:"Login failed"},{status:400});}}

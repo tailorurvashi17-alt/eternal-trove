@@ -1,0 +1,2 @@
+import {redirect} from "next/navigation";import {getAdmin} from "@/lib/auth";import {db} from "@/lib/db";import AdminPanel from "./panel";
+export default async function Admin(){if(!(await getAdmin()))redirect("/admin/login");const [products,orders,revenue]=await Promise.all([db.product.findMany({orderBy:{createdAt:"desc"}}),db.order.findMany({orderBy:{createdAt:"desc"},take:30,include:{items:true}}),db.order.aggregate({where:{status:"PAID"},_sum:{amount:true}})]);return <AdminPanel products={products} orders={orders} revenue={revenue._sum.amount||0}/>}
