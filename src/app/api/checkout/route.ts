@@ -31,6 +31,6 @@ if(!stripe)return NextResponse.json({error:"Stripe is not configured"},{status:5
   console.error("CHECKOUT ERROR:", e);
   return NextResponse.json({
     error:"Unable to create checkout",
-    debug: e instanceof Error ? e.message : String(e)
+    debug: JSON.stringify(e, Object.getOwnPropertyNames(e))
   },{status:400});
 }}
