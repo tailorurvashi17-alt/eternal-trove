@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { db } from "@/lib/db";
+import { razorpay } from "@/lib/payments";
 
 export async function POST(req: Request) {
   try {
@@ -10,6 +11,7 @@ export async function POST(req: Request) {
 
     if (
       !secret ||
+      !razorpay ||
       !b.orderId ||
       !b.razorpay_order_id ||
       !b.razorpay_payment_id ||
@@ -21,13 +23,13 @@ export async function POST(req: Request) {
       );
     }
 
+    // Verify Razorpay payment signature.
     const expected = crypto
       .createHmac("sha256", secret)
       .update(`${b.razorpay_order_id}|${b.razorpay_payment_id}`)
       .digest("hex");
 
     const received = String(b.razorpay_signature);
-
     const expectedBuffer = Buffer.from(expected, "hex");
     const receivedBuffer = Buffer.from(received, "hex");
 
@@ -41,6 +43,22 @@ export async function POST(req: Request) {
       );
     }
 
+    // Retrieve actual payment status directly from Razorpay.
+    const payment = await razorpay.payments.fetch(
+      b.razorpay_payment_id
+    );
+
+    if (
+      payment.status !== "captured" ||
+      payment.order_id !== b.razorpay_order_id ||
+      payment.currency !== "INR"
+    ) {
+      return NextResponse.json(
+        { error: "Payment is not captured or details do not match" },
+        { status: 400 }
+      );
+    }
+
     const result = await db.$transaction(async (tx) => {
       const order = await tx.order.findUnique({
         where: { id: String(b.orderId) },
@@ -49,6 +67,11 @@ export async function POST(req: Request) {
 
       if (!order) {
         throw new Error("Order not found");
+      }
+
+      // Verify the amount matches the original order.
+      if (payment.amount !== order.amount * 100) {
+        throw new Error("Payment amount mismatch");
       }
 
       // Prevent duplicate stock deductions.
@@ -105,6 +128,7 @@ export async function POST(req: Request) {
       ok: true,
       alreadyProcessed: result === "already_processed",
     });
+
   } catch (error) {
     console.error("RAZORPAY VERIFICATION ERROR:", error);
 
