@@ -69,6 +69,7 @@ export default function CartClient() {
   function save(updatedItems: Item[]) {
     setItems(updatedItems);
     localStorage.setItem("et_cart", JSON.stringify(updatedItems));
+    window.dispatchEvent(new Event("cart-updated"));
   }
 
   function increase(id: string) {
