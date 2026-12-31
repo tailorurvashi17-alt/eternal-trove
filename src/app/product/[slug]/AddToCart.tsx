@@ -40,6 +40,7 @@ export default function AddToCart({
     }
 
     localStorage.setItem("et_cart", JSON.stringify(cart));
+    window.dispatchEvent(new Event("cart-updated"));
     setAdded(true);
     setMessage("");
   }
