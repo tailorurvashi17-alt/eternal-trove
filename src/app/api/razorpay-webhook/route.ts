@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { db } from "@/lib/db";
 
 export async function POST(req: Request) {
+  console.log("RAZORPAY WEBHOOK RECEIVED", new Date().toISOString());
   try {
     const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
     const signature = req.headers.get("x-razorpay-signature");
